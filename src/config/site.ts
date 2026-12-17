@@ -58,13 +58,13 @@ export const PREVIOUS_EDITIONS: PreviousEdition[] = [
     year: "Setembro 2025",
     location: "Campinas / SP",
     description: "Edição realizada no Expo Dom Pedro",
-    link: "hist/2025-dec/index.html",
+    link: `${import.meta.env.BASE_URL}hist/2025-dec/index.html`,
   },
   {
     year: "Novembro 2024",
     location: "Goiânia e Florianópolis",
     description: "Edição simultânea em duas cidades",
-    link: "hist/2024-nov/index.html",
+    link: `${import.meta.env.BASE_URL}hist/2024-nov/index.html`,
   },
   {
     year: "2023",
