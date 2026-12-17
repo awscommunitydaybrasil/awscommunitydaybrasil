@@ -34,3 +34,6 @@ scripts/_tmp-*.xml
 scripts/_tmp-*
 *.xlsx
 Participantes-*
+
+# Materiais de branding (nao podem ser publicos)
+assets-branding/
