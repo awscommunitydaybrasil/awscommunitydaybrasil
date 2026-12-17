@@ -17,13 +17,21 @@ const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="container flex items-center justify-between h-16">
-        <Link to="/"><img src={logo} alt="AWS Community Day Brasil" className="h-10" /></Link>
+        <div className="flex items-center gap-3">
+          <Link to="/"><img src={logo} alt="AWS Community Day Brasil" className="h-10" /></Link>
+          <span className="hidden rounded-full border border-primary/40 px-3 py-1 text-xs font-semibold text-primary sm:inline-block">
+            Edição 2026 — arquivo
+          </span>
+        </div>
         <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-6 lg:gap-8">
           {navLinks.map((link) => (
             <a key={link.href} href={link.href} className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
               {link.label}
             </a>
           ))}
+          <Link to="/" className="text-sm font-semibold text-primary hover:text-foreground transition-colors">
+            Nova edição
+          </Link>
         </nav>
         <button
           className="md:hidden p-2 text-foreground"
@@ -48,6 +56,9 @@ const Header = () => {
                 {link.label}
               </a>
             ))}
+            <Link to="/" className="text-sm font-semibold text-primary" onClick={() => setMenuOpen(false)}>
+              Nova edição
+            </Link>
           </nav>
         </div>
       )}

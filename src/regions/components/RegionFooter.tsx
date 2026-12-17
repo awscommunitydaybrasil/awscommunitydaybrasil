@@ -1,11 +1,14 @@
 import { Instagram, Linkedin, Youtube, Mail, Globe } from "lucide-react";
 import type { RegionConfig } from "@/regions/types";
+import { useEdition } from "@/regions/EditionContext";
 
 interface RegionFooterProps {
   config: RegionConfig;
 }
 
-const RegionFooter = ({ config }: RegionFooterProps) => (
+const RegionFooter = ({ config }: RegionFooterProps) => {
+  const { year } = useEdition();
+  return (
   <footer className="py-16 border-t border-border bg-card">
     <div className="container max-w-5xl">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -20,29 +23,33 @@ const RegionFooter = ({ config }: RegionFooterProps) => (
           </div>
           <h4 className="text-sm font-bold font-display uppercase tracking-wider text-primary mb-4">Contato</h4>
           <ul className="space-y-2 text-sm">
-            <li>
+            {config.contact.email && <li>
               <a href={`mailto:${config.contact.email}`} className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                 <Mail size={16} className="shrink-0" />
                 {config.contact.email}
               </a>
-            </li>
-            <li>
+            </li>}
+            {config.contact.website && <li>
               <a href={config.contact.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                 <Globe size={16} className="shrink-0" />
                 {config.contact.website.replace("https://www.", "")}
               </a>
-            </li>
+            </li>}
           </ul>
         </div>
 
         {/* Coluna 2: User Groups */}
         <div>
-          <h4 className="text-sm font-bold font-display uppercase tracking-wider text-primary mb-4">User Groups</h4>
-          <ul className="space-y-2 text-sm mb-6">
-            {config.userGroups.map((ug) => (
-              <li key={ug.name}><a href={ug.url} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">{ug.name}</a></li>
-            ))}
-          </ul>
+          {config.userGroups.length > 0 && (
+            <>
+              <h4 className="text-sm font-bold font-display uppercase tracking-wider text-primary mb-4">User Groups</h4>
+              <ul className="space-y-2 text-sm mb-6">
+                {config.userGroups.map((ug) => (
+                  <li key={ug.name}><a href={ug.url} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">{ug.name}</a></li>
+                ))}
+              </ul>
+            </>
+          )}
           {!!config.studentBuilderGroups?.length && (
             <>
               <h4 className="text-sm font-bold font-display uppercase tracking-wider text-primary mb-4">Student Builder Groups</h4>
@@ -63,10 +70,11 @@ const RegionFooter = ({ config }: RegionFooterProps) => (
         </div>
       </div>
       <div className="mt-12 pt-6 border-t border-border text-center">
-        <p className="text-xs text-muted-foreground">© 2026 AWS Community Day Brasil — Edição {config.regionName}. Organizado pela comunidade, para a comunidade.</p>
+        <p className="text-xs text-muted-foreground">© {year} AWS Community Day Brasil — Edição {config.regionName}. Organizado pela comunidade, para a comunidade.</p>
       </div>
     </div>
   </footer>
-);
+  );
+};
 
 export default RegionFooter;

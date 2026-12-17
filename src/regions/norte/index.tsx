@@ -57,6 +57,7 @@ const Norte = () => {
 
   return (
     <RegionPage
+      edition={{ year: 2026, canonicalPath: "/2026/norte/", ogImagePath: "/og/norte.png" }}
       config={config}
       organizers={organizers}
       speakers={resolvedSpeakers}

@@ -1,13 +1,17 @@
 export interface RegionConfig {
   regionName: string;
   subtitle: string;
+  /** ISO 8601. Vazio ("") enquanto a data não for definida: a página mostra "Em breve". */
   targetDate: string;
   eventTime?: string;
+  /** Vazio ("") quando não há imagem: o hero usa o fundo da marca. */
   heroImage: string;
+  /** venue/city podem ser "" enquanto o local não for definido. */
   location: {
     venue: string;
     city: string;
   };
+  /** url vazia = sem link de inscrição ("Em breve"). */
   registration: {
     status: string;
     url: string;
@@ -24,6 +28,7 @@ export interface RegionConfig {
   callForSpeakersIcon?: "mic" | "mail";
   regionDateLimit?: string;
   callForSponsorsUrl?: string;
+  /** email/website podem ser "" e então não aparecem no rodapé. */
   contact: {
     email: string;
     website: string;

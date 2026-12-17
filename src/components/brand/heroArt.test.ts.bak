@@ -1,0 +1,40 @@
+import { describe, expect, it } from "vitest";
+import { nextHeroArtState, shouldAnimateHeroArt } from "./heroArt";
+import { REGION_MAPS } from "@/components/ascii-map/regionMaps.generated";
+import { REGIONS } from "@/config/site";
+import { REGION_ASCII, REGION_ASCII_COMPACT } from "./regionAscii.generated";
+
+describe("estado da arte do hero", () => {
+  it("alterna entre letras e mapa", () => {
+    expect(nextHeroArtState("letters")).toBe("map");
+    expect(nextHeroArtState("map")).toBe("letters");
+  });
+  it("não anima com movimento reduzido nem com a aba oculta", () => {
+    expect(shouldAnimateHeroArt(true, false)).toBe(false);
+    expect(shouldAnimateHeroArt(false, true)).toBe(false);
+    expect(shouldAnimateHeroArt(false, false)).toBe(true);
+  });
+});
+
+describe("mapas ASCII por região", () => {
+  it.each(REGIONS.map((r) => r.slug))("%s: grade retangular, não vazia, só caracteres esperados", (slug) => {
+    const rows = REGION_MAPS[slug];
+    expect(rows.length).toBeGreaterThan(10);
+    const w = rows[0].length;
+    expect(w).toBeGreaterThan(20);
+    for (const row of rows) {
+      expect(row.length).toBe(w);
+      expect(row).toMatch(/^[ ox]*$/);
+    }
+    expect(rows.join("").split("o").length - 1).toBeGreaterThan(100);
+    // recortado na caixa delimitadora: toca as quatro bordas
+    expect(rows[0].trim()).not.toBe("");
+    expect(rows[rows.length - 1].trim()).not.toBe("");
+  });
+  it("todas as regiões têm letras largas e compactas", () => {
+    for (const { name } of REGIONS) {
+      expect(REGION_ASCII[name]).toBeTruthy();
+      expect(REGION_ASCII_COMPACT[name]).toBeTruthy();
+    }
+  });
+});

@@ -17,6 +17,7 @@ export default {
       fontFamily: {
         display: ["Montserrat", "sans-serif"],
         body: ["Inter", "sans-serif"],
+        "mono-brand": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",

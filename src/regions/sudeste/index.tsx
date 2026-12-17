@@ -144,6 +144,7 @@ const resolvedVolunteers = volunteers.map((vol) => ({
 
 const Sudeste = () => (
   <RegionPage
+    edition={{ year: 2026, canonicalPath: "/2026/sudeste/", ogImagePath: "/og/sudeste.png" }}
     config={config}
     organizers={resolvedOrganizers}
     speakers={resolvedSpeakers}

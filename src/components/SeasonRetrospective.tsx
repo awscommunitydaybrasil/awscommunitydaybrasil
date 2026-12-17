@@ -6,6 +6,7 @@ import rafaelaVidotti from "@/assets/img/team/rafaela-vidotti.jpg";
 import thayanaMamore from "@/assets/img/team/thayana-mamore.png";
 import wagnerLandim from "@/assets/img/team/wagner-landim.jpg";
 import postcardBH from "@/assets/postcard-bh.png";
+import { archivedRegionPath } from "@/config/site";
 
 const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
@@ -27,7 +28,7 @@ const editions = [
     photoAlt: "Participantes do AWS Community Day Centro-Oeste reunidos em Brasília",
     attendance: 204,
     ordinal: "01",
-    route: "/centro-oeste/",
+    route: archivedRegionPath(2026, "centro-oeste"),
     organizer: "Wagner Landim",
     organizerRole: "Organizador",
     organizerPhoto: wagnerLandim,
@@ -43,7 +44,7 @@ const editions = [
     photoAlt: "Imagem da edição Sudeste do AWS Community Day em Belo Horizonte",
     attendance: 200,
     ordinal: "02",
-    route: "/sudeste/",
+    route: archivedRegionPath(2026, "sudeste"),
     organizer: "Rafaela Vidotti",
     organizerRole: "Organizadora",
     organizerPhoto: rafaelaVidotti,
@@ -59,7 +60,7 @@ const editions = [
     photoAlt: "Participantes do AWS Community Day Sul reunidos em Curitiba",
     attendance: 161,
     ordinal: "03",
-    route: "/sul/",
+    route: archivedRegionPath(2026, "sul"),
     organizer: "Alceu Neto",
     organizerRole: "Organizador",
     organizerPhoto: alceuNeto,
@@ -75,7 +76,7 @@ const editions = [
     photoAlt: "Público do AWS Community Day Nordeste reunido em Salvador",
     attendance: 629,
     ordinal: "04",
-    route: "/nordeste/",
+    route: archivedRegionPath(2026, "nordeste"),
     organizer: "Caio Nunes",
     organizerRole: "Organizador",
     organizerPhoto: caioNunes,
@@ -91,7 +92,7 @@ const editions = [
     photoAlt: "Participantes do AWS Community Day Norte reunidos em Belém",
     attendance: 354,
     ordinal: "05",
-    route: "/norte/",
+    route: archivedRegionPath(2026, "norte"),
     organizer: "Thayana Mamoré",
     organizerRole: "Organizadora",
     organizerPhoto: thayanaMamore,

@@ -1,3 +1,8 @@
+> **Nota (edições):** o `/mkt/` é gerado a partir de `src/regions/*`, que contém
+> apenas o arquivo da edição **2026**. A edição 2027 (`src/editions/2027/`) ainda
+> não alimenta o gerador; ao trocar de edição, os scripts `build-mkt-data` e
+> `gen-mkt-cards` precisarão receber a edição como parâmetro.
+
 # Gerador de Cards de Divulgação (`/mkt/`)
 
 Página standalone (HTML + ES modules, sem framework) servida em `/mkt/` que

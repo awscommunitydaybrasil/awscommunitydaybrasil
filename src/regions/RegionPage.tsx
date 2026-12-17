@@ -15,6 +15,8 @@ import OrganizersSection from "./components/OrganizersSection";
 import VolunteersSection from "./components/VolunteersSection";
 import RegionFooter from "./components/RegionFooter";
 import SeoHead from "@/components/SeoHead";
+import { EditionContext, buildEditionContext } from "./EditionContext";
+import { parseTargetDate } from "./lib/date";
 
 interface RegionPageProps {
   config: RegionConfig;
@@ -26,12 +28,20 @@ interface RegionPageProps {
   heroImage: string;
   eventPhoto?: string;
   volunteers?: Organizer[];
+  edition: {
+    year: number;
+    canonicalPath: string;
+    ogImagePath: string;
+    themeClass?: string;
+    heroLockup?: boolean;
+  };
 }
 
 const BASE_URL = "https://awscommunityday.com.br";
 
 function isPastEvent(targetDate: string): boolean {
-  const eventDate = new Date(targetDate);
+  const eventDate = parseTargetDate(targetDate);
+  if (!eventDate) return false;
   // Consider the event as "past" only after the event day ends (next day midnight)
   const endOfEventDay = new Date(eventDate);
   endOfEventDay.setHours(23, 59, 59, 999);
@@ -39,32 +49,40 @@ function isPastEvent(targetDate: string): boolean {
   return endOfEventDay < now;
 }
 
-const RegionPage = ({ config, organizers, speakers, schedule, scheduleLoading, sponsors, heroImage, eventPhoto, volunteers }: RegionPageProps) => {
+const RegionPage = ({ config, organizers, speakers, schedule, scheduleLoading, sponsors, heroImage, eventPhoto, volunteers, edition }: RegionPageProps) => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const past = isPastEvent(config.targetDate);
 
-  const targetDateObj = new Date(config.targetDate);
-  const formattedDate = `${String(targetDateObj.getDate()).padStart(2, "0")}/${String(targetDateObj.getMonth() + 1).padStart(2, "0")}/${targetDateObj.getFullYear()}`;
+  const targetDateObj = parseTargetDate(config.targetDate);
+  const formattedDate = targetDateObj
+    ? `${String(targetDateObj.getDate()).padStart(2, "0")}/${String(targetDateObj.getMonth() + 1).padStart(2, "0")}/${targetDateObj.getFullYear()}`
+    : "Em breve";
 
-  const pageTitle = `AWS Community Day Brasil 2026 — ${config.regionName} (${config.location.city})`;
-  const pageDescription = `${config.subtitle}. ${config.location.city} — ${formattedDate}.`;
-  const slug = window.location.pathname.replace(/^\//, "").replace(/\/$/, "");
-  const canonicalUrl = `${BASE_URL}/${slug}/`;
-  const ogImageUrl = `${BASE_URL}/og/${slug}.png`;
+  const pageTitle = `AWS Community Day Brasil ${edition.year} — ${config.regionName}${config.location.city ? ` (${config.location.city})` : ""}`;
+  const pageDescription = config.location.city && targetDateObj
+    ? `${config.subtitle}. ${config.location.city} — ${formattedDate}.`
+    : `${config.subtitle}.`;
+  const canonicalUrl = `${BASE_URL}${edition.canonicalPath}`;
+  const ogImageUrl = `${BASE_URL}${edition.ogImagePath}`;
+  const editionContext = buildEditionContext(edition.year, { themeClass: edition.themeClass, heroLockup: edition.heroLockup });
 
   const eventJsonLd = {
     "@context": "https://schema.org",
     "@type": "Event",
-    name: `AWS Community Day Brasil 2026 - ${config.regionName}`,
-    startDate: config.targetDate,
+    name: `AWS Community Day Brasil ${edition.year} - ${config.regionName}`,
+    ...(targetDateObj ? { startDate: config.targetDate } : {}),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: past ? "https://schema.org/EventCompleted" : "https://schema.org/EventScheduled",
-    location: {
-      "@type": "Place",
-      name: config.location.venue,
-      address: config.location.city,
-    },
+    ...(config.location.venue || config.location.city
+      ? {
+          location: {
+            "@type": "Place",
+            name: config.location.venue || config.location.city,
+            address: config.location.city,
+          },
+        }
+      : {}),
     image: [ogImageUrl],
     description: pageDescription,
     organizer: {
@@ -76,7 +94,8 @@ const RegionPage = ({ config, organizers, speakers, schedule, scheduleLoading, s
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <EditionContext.Provider value={editionContext}>
+    <div className={`min-h-screen bg-background${edition.themeClass ? ` ${edition.themeClass}` : ""}`}>
       <SeoHead
         config={{
           title: pageTitle,
@@ -103,7 +122,7 @@ const RegionPage = ({ config, organizers, speakers, schedule, scheduleLoading, s
           jsonLd: [eventJsonLd],
         }}
       />
-      <RegionHeader registrationUrl={past ? undefined : config.registration.url} hasSpeakers={speakers.length > 0} />
+      <RegionHeader regionName={edition.heroLockup ? config.regionName : undefined} registrationUrl={past ? undefined : config.registration.url || undefined} hasSpeakers={speakers.length > 0} />
       <RegionHero config={config} heroImage={heroImage} past={past} />
       {past && config.pastEvent?.photosUrl && eventPhoto && (
         <PhotoGalleryCard photosUrl={config.pastEvent.photosUrl} photoImage={eventPhoto} />
@@ -119,9 +138,10 @@ const RegionPage = ({ config, organizers, speakers, schedule, scheduleLoading, s
         <CommunitiesSection communities={config.communities || config.pastEvent?.communities || []} />
       )}
       <OrganizersSection organizers={organizers} />
-      {volunteers && <VolunteersSection volunteers={volunteers} />}
+      {!!volunteers?.length && <VolunteersSection volunteers={volunteers} />}
       <RegionFooter config={config} />
     </div>
+    </EditionContext.Provider>
   );
 };
 

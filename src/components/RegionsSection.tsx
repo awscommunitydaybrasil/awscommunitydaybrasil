@@ -1,6 +1,7 @@
 import BrazilMapSVG from "./BrazilMapSVG";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { useNavigate } from "react-router-dom";
+import { archivedRegionPath } from "@/config/site";
 
 const RegionsSection = () => {
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation();
@@ -8,11 +9,11 @@ const RegionsSection = () => {
   const navigate = useNavigate();
 
   const regions = [
-    { name: "Norte", color: "#554492", link: "/norte/" },
-    { name: "Nordeste", color: "#E69019", link: "/nordeste/" },
-    { name: "Centro-Oeste", color: "#FBC064", link: "/centro-oeste/" },
-    { name: "Sudeste", color: "#77889D", link: "/sudeste/" },
-    { name: "Sul", color: "#322F5A", link: "/sul/" },
+    { name: "Norte", color: "#554492", link: archivedRegionPath(2026, "norte") },
+    { name: "Nordeste", color: "#E69019", link: archivedRegionPath(2026, "nordeste") },
+    { name: "Centro-Oeste", color: "#FBC064", link: archivedRegionPath(2026, "centro-oeste") },
+    { name: "Sudeste", color: "#77889D", link: archivedRegionPath(2026, "sudeste") },
+    { name: "Sul", color: "#322F5A", link: archivedRegionPath(2026, "sul") },
   ];
 
   return (

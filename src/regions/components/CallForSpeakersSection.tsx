@@ -1,5 +1,6 @@
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import type { RegionConfig } from "@/regions/types";
+import { useEdition } from "@/regions/EditionContext";
 
 interface CallForSpeakersSectionProps {
   url: string;
@@ -8,6 +9,7 @@ interface CallForSpeakersSectionProps {
 }
 
 const CallForSpeakersSection = ({ url, config, formattedDate }: CallForSpeakersSectionProps) => {
+  const { year } = useEdition();
   const { ref, isVisible } = useScrollAnimation();
 
   // Se regionDateLimit estiver definido e a data já passou, não exibe a seção
@@ -34,7 +36,7 @@ const CallForSpeakersSection = ({ url, config, formattedDate }: CallForSpeakersS
             Esse palco pode ser seu
           </h2>
           <p className="text-muted-foreground mb-2 max-w-xl mx-auto leading-relaxed">
-            As submissões para o AWS Community Day {config.regionName} 2026 estão abertas!<br />
+            As submissões para o AWS Community Day {config.regionName} {year} estão abertas!<br />
             Se você quer compartilhar experiências, aprendizados, ideias ou soluções com a comunidade AWS, convidamos você a submeter sua palestra e fazer parte deste grande encontro.
           </p>
           {config.regionDateLimit && (

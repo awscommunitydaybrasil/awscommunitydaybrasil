@@ -9,6 +9,7 @@ import heroImage from "@/regions/centro-oeste/assets/postcard-brasilia.png";
 
 const RegiaoModelo = () => (
   <RegionPage
+    edition={{ year: 2026, canonicalPath: "/regiaomodelo/", ogImagePath: "/og/home.png" }}
     config={config}
     organizers={organizers}
     speakers={speakers}

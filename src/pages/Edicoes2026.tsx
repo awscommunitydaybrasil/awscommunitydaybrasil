@@ -5,7 +5,7 @@ import GalleryCarousel from "@/components/GalleryCarousel";
 import PastEditionsSection from "@/components/PastEditionsSection";
 import Footer from "@/components/Footer";
 
-const Index = () => {
+const Edicoes2026 = () => {
   return (
     <div
       className="min-h-screen bg-background"
@@ -23,4 +23,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default Edicoes2026;

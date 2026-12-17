@@ -100,6 +100,7 @@ const resolvedSponsors: Sponsor[] = sponsors.map((sponsor) => {
 
 const CentroOeste = () => (
   <RegionPage
+    edition={{ year: 2026, canonicalPath: "/2026/centro-oeste/", ogImagePath: "/og/centro-oeste.png" }}
     config={config}
     organizers={resolvedOrganizers}
     speakers={resolvedSpeakers}

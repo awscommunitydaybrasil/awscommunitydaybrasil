@@ -6,6 +6,7 @@ import postcardBH from "@/assets/postcard-bh.png";
 import postcardSalvador from "@/assets/postcard-salvador.png";
 import postcardCuritiba from "@/assets/postcard-curitiba.png";
 import postcardBelem from "@/assets/postcard-belem.png";
+import { archivedRegionPath } from "@/config/site";
 
 const allEditions = [
   {
@@ -14,7 +15,7 @@ const allEditions = [
     date: "2026-06-27",
     displayDate: "27 Jun 2026",
     image: postcardBrasilia,
-    link: "/centro-oeste/",
+    link: archivedRegionPath(2026, "centro-oeste"),
   },
   {
     name: "Sudeste",
@@ -22,7 +23,7 @@ const allEditions = [
     date: "2026-08-22",
     displayDate: "22 Ago 2026",
     image: postcardBH,
-    link: "/sudeste/",
+    link: archivedRegionPath(2026, "sudeste"),
   },
   {
     name: "Sul",
@@ -30,7 +31,7 @@ const allEditions = [
     date: "2026-09-19",
     displayDate: "19 Set 2026",
     image: postcardCuritiba,
-    link: "/sul/",
+    link: archivedRegionPath(2026, "sul"),
   },
   {
     name: "Nordeste",
@@ -38,7 +39,7 @@ const allEditions = [
     date: "2026-10-10",
     displayDate: "10 Out 2026",
     image: postcardSalvador,
-    link: "/nordeste/",
+    link: archivedRegionPath(2026, "nordeste"),
   },
   {
     name: "Norte",
@@ -46,7 +47,7 @@ const allEditions = [
     date: "2026-10-31",
     displayDate: "31 Out 2026",
     image: postcardBelem,
-    link: "/norte/",
+    link: archivedRegionPath(2026, "norte"),
   },
 ];
 

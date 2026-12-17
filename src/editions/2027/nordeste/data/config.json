@@ -1,0 +1,31 @@
+{
+  "regionName": "Nordeste",
+  "subtitle": "Edição 2027 em breve",
+  "targetDate": "",
+  "eventTime": "",
+  "heroImage": "",
+  "location": {
+    "venue": "",
+    "city": ""
+  },
+  "registration": {
+    "status": "Em breve",
+    "url": ""
+  },
+  "socialLinks": {
+    "instagram": "https://www.instagram.com/awscommunitydaybr/",
+    "linkedin": "https://www.linkedin.com/company/aws-community-day-brasil/",
+    "twitter": "https://twitter.com/awscommunitybr",
+    "youtube": "https://www.youtube.com/@AWSUserGroupBrasil"
+  },
+  "userGroups": [],
+  "studentBuilderGroups": [],
+  "callForSpeakersUrl": "",
+  "regionDateLimit": "",
+  "callForSponsorsUrl": "",
+  "contact": {
+    "email": "contato@awscommunityday.com.br",
+    "website": "https://www.awscommunityday.com.br"
+  },
+  "communities": []
+}

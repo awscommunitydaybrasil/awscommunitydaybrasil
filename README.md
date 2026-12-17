@@ -413,6 +413,21 @@ O deploy é feito automaticamente via **GitHub Actions** para GitHub Pages ao fa
 
 ---
 
+## Edições
+
+| URL | Conteúdo |
+|---|---|
+| `/` | Página principal da edição vigente (2027), com mapa ASCII das regiões |
+| `/2027/<regiao>/` | Página de cada região em 2027 (`src/editions/2027/<regiao>/`) |
+| `/2026/` e `/2026/<regiao>/` | Edições 2026 (código em `src/regions/<regiao>/`; tag git `edicoes-2026`) |
+| `/edicoes-anteriores/` | Lista de todas as edições anteriores |
+
+- URLs antigas como `/nordeste` redirecionam para `/2026/nordeste/`.
+- A página `/mkt/` e seus scripts (`build:mkt-data`, `gen:mkt-cards`) leem apenas `src/regions/` e portanto cobrem **somente 2026**.
+- Para preencher uma região de 2027, edite os JSON e coloque as imagens em `src/editions/2027/<regiao>/`. O guia campo a campo está em [`src/editions/2027/README.md`](src/editions/2027/README.md).
+
+---
+
 ## Edições Anteriores
 
 As páginas de edições anteriores são arquivos HTML estáticos armazenados em `public/hist/`:

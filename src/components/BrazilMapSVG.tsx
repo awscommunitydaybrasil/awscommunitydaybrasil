@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { archivedRegionPath } from "@/config/site";
 
 const regionColors: Record<string, string> = {
   norte: "#554492",
@@ -23,11 +24,11 @@ Object.entries(regionStates).forEach(([region, states]) => {
 });
 
 const regionLinks: Record<string, string> = {
-  norte: "/norte/",
-  nordeste: "/nordeste/",
-  centroOeste: "/centro-oeste/",
-  sudeste: "/sudeste/",
-  sul: "/sul/",
+  norte: archivedRegionPath(2026, "norte"),
+  nordeste: archivedRegionPath(2026, "nordeste"),
+  centroOeste: archivedRegionPath(2026, "centro-oeste"),
+  sudeste: archivedRegionPath(2026, "sudeste"),
+  sul: archivedRegionPath(2026, "sul"),
 };
 
 const regionOrder = ["norte", "nordeste", "centroOeste", "sudeste", "sul"] as const;

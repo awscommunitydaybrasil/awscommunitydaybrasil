@@ -1,6 +1,7 @@
 import { Handshake } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import type { RegionConfig } from "@/regions/types";
+import { useEdition } from "@/regions/EditionContext";
 
 interface CallForSponsorsSectionProps {
   url: string;
@@ -8,6 +9,7 @@ interface CallForSponsorsSectionProps {
 }
 
 const CallForSponsorsSection = ({ url, config }: CallForSponsorsSectionProps) => {
+  const { year } = useEdition();
   const { ref, isVisible } = useScrollAnimation();
 
   return (
@@ -25,7 +27,7 @@ const CallForSponsorsSection = ({ url, config }: CallForSponsorsSectionProps) =>
             Conecte sua marca a quem faz acontecer
           </h2>
           <p className="text-muted-foreground mb-8 max-w-xl mx-auto leading-relaxed">
-            Sua empresa tem algo a dizer sobre tecnologia, inovação e as pessoas que movem tudo isso? O AWS Community Day Brasil 2026 edição {config.regionName} está com inscrições abertas para patrocinadores.<br />
+            Sua empresa tem algo a dizer sobre tecnologia, inovação e as pessoas que movem tudo isso? O AWS Community Day Brasil {year} edição {config.regionName} está com inscrições abertas para patrocinadores.<br />
             Seja parte de um evento que reúne a comunidade AWS e conecta marcas a quem constrói o futuro. Conhece uma empresa que deveria estar aqui? Indica pra gente.
           </p>
           <a

@@ -20,11 +20,11 @@ const BASE_URL = process.env.BASE_URL ?? "http://localhost:8080";
 const OUTPUT_DIR = path.resolve(__dirname, "../public/og");
 
 const ROUTES: { path: string; label: string }[] = [
-  { path: "/centro-oeste", label: "centro-oeste" },
-  { path: "/nordeste",     label: "nordeste"     },
-  { path: "/norte",        label: "norte"        },
-  { path: "/sudeste",      label: "sudeste"      },
-  { path: "/sul",          label: "sul"          },
+  { path: "/2026/centro-oeste", label: "centro-oeste" },
+  { path: "/2026/nordeste", label: "nordeste"     },
+  { path: "/2026/norte", label: "norte"        },
+  { path: "/2026/sudeste", label: "sudeste"      },
+  { path: "/2026/sul", label: "sul"          },
 ];
 
 /** Dimensões padrão de og:image */
